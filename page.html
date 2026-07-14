@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>บทสวดมนต์ก่อนนอน สายหลวงพ่อฤาษีลิงดำ วัดท่าซุง</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@300;400;500;600;700;800&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== Page geometry ===== */
+@page { size: A4 portrait; margin: 18mm 18mm 20mm 18mm; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+:root {
+  --paper:        #fbf6ec;   /* warm ivory, like aged temple paper */
+  --paper-deep:   #f3e9d2;
+  --ink:          #2b1d0e;   /* deep sepia */
+  --ink-soft:     #5c4631;
+  --muted:        #8a7458;
+  --rule:         #c9a96b;   /* antique gold */
+  --rule-soft:    #e2cfa3;
+  --accent:       #a01d1d;   /* monk robe red */
+  --accent-deep:  #6b1010;
+  --saffron:      #c8841a;   /* saffron */
+  --frame:        #b3893c;   /* gold frame */
+}
+
+html, body { background: var(--paper); }
+body {
+  font-family: 'Noto Serif Thai', 'Sarabun', serif;
+  color: var(--ink);
+  font-size: 12pt;
+  line-height: 1.65;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== COVER ===== */
+.cover {
+  height: calc(100vh - 38mm);
+  min-height: 240mm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  page-break-after: always;
+  position: relative;
+  background:
+    radial-gradient(ellipse at center, var(--paper) 0%, var(--paper-deep) 100%);
+  border: 2mm solid var(--frame);
+  padding: 8mm 6mm;
+}
+.cover::before, .cover::after {
+  content: ""; position: absolute; left: 6mm; right: 6mm; height: 1mm;
+  background: linear-gradient(90deg, transparent, var(--rule) 20%, var(--rule) 80%, transparent);
+}
+.cover::before { top: 8mm; }
+.cover::after  { bottom: 8mm; }
+.cover-mark { font-size: 36pt; color: var(--accent); margin-bottom: 4mm; line-height: 1; }
+.cover-mark-2 { font-size: 18pt; color: var(--rule); margin-bottom: 6mm; }
+.cover-title {
+  font-family: 'Noto Serif Thai', serif;
+  font-weight: 700;
+  font-size: 28pt;
+  color: var(--accent-deep);
+  line-height: 1.3;
+  margin: 0 0 4mm 0;
+  letter-spacing: 0.02em;
+}
+.cover-subtitle {
+  font-size: 12.5pt;
+  color: var(--ink-soft);
+  font-weight: 500;
+  margin-bottom: 12mm;
+  line-height: 1.5;
+}
+.cover-line {
+  width: 60mm; height: 1pt; background: var(--rule); margin: 0 auto 8mm auto;
+}
+.cover-attribution {
+  font-size: 11pt;
+  color: var(--muted);
+  font-style: italic;
+  line-height: 1.6;
+}
+.cover-bottom { margin-top: 14mm; font-size: 10pt; color: var(--ink-soft); letter-spacing: 0.1em; }
+
+/* ===== TOC ===== */
+.toc {
+  page-break-after: always;
+  padding: 4mm 0;
+}
+.toc h2 {
+  text-align: center;
+  font-size: 22pt;
+  color: var(--accent-deep);
+  margin: 0 0 2mm 0;
+  font-weight: 700;
+}
+.toc-sub {
+  text-align: center;
+  font-size: 10pt;
+  color: var(--muted);
+  margin-bottom: 6mm;
+  letter-spacing: 0.15em;
+}
+.toc-line { width: 40mm; height: 1pt; background: var(--rule); margin: 0 auto 6mm auto; }
+.toc-list { list-style: none; padding: 0; margin: 0; }
+.toc-item {
+  display: flex; align-items: baseline; padding: 2.2mm 0;
+  border-bottom: 0.5pt dotted var(--rule-soft);
+  font-size: 12pt;
+  color: var(--ink);
+}
+.toc-item a { color: inherit; text-decoration: none; display: contents; }
+.toc-num {
+  display: inline-block; min-width: 12mm; font-weight: 700; color: var(--accent);
+  font-family: 'Noto Sans Thai', sans-serif;
+}
+.toc-title { flex: 1; }
+.toc-dots  { flex: 1; border-bottom: 1pt dotted var(--rule-soft); margin: 0 3mm 2mm 3mm; height: 1pt; }
+.toc-page  { font-family: 'Noto Sans Thai', sans-serif; color: var(--ink-soft); }
+
+/* ===== SECTIONS ===== */
+section { page-break-after: always; }
+section:last-of-type { page-break-after: auto; }
+
+.section-head {
+  text-align: center;
+  margin: 0 0 5mm 0;
+  padding: 0 0 3mm 0;
+  position: relative;
+}
+.section-num {
+  display: inline-block;
+  font-family: 'Noto Sans Thai', sans-serif;
+  font-size: 10pt;
+  color: var(--muted);
+  letter-spacing: 0.3em;
+  margin-bottom: 2mm;
+  text-transform: uppercase;
+}
+.section-title {
+  font-size: 20pt;
+  color: var(--accent-deep);
+  font-weight: 700;
+  margin: 0 0 2mm 0;
+  line-height: 1.3;
+}
+.section-sub {
+  font-size: 10.5pt;
+  color: var(--muted);
+  font-style: italic;
+  margin-top: 1mm;
+}
+.section-rule {
+  width: 30mm; height: 1pt; background: var(--rule); margin: 3mm auto 0 auto;
+}
+.section-rule-thin {
+  width: 50mm; height: 0.5pt; background: var(--rule-soft); margin: 0 auto 4mm auto;
+}
+
+/* ===== CHANT BOX ===== */
+.chant-box {
+  background: linear-gradient(180deg, var(--paper-deep) 0%, var(--paper) 100%);
+  border-left: 3pt solid var(--rule);
+  border-right: 0.5pt solid var(--rule-soft);
+  padding: 4mm 6mm;
+  margin: 3mm 0 4mm 0;
+  border-radius: 1pt;
+  box-shadow: inset 0 0 0 0.5pt var(--rule-soft);
+}
+.chant-box p {
+  margin: 0 0 2mm 0;
+  font-family: 'Noto Serif Thai', serif;
+  font-size: 12.5pt;
+  line-height: 1.7;
+  color: var(--ink);
+  text-indent: 0;
+  text-align: left;
+}
+.chant-box p:last-child { margin-bottom: 0; }
+.chant-pali {
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.chant-translate {
+  font-size: 10pt !important;
+  color: var(--muted);
+  font-style: italic;
+  line-height: 1.5 !important;
+  padding-left: 3.5mm;
+  border-left: 1.5pt solid var(--rule-soft);
+  margin-top: 1.5mm !important;
+  margin-bottom: 2.5mm !important;
+}
+
+.chant-round {
+  display: inline-block;
+  font-family: 'Noto Sans Thai', sans-serif;
+  font-size: 8.5pt;
+  font-weight: 600;
+  color: var(--paper);
+  background: var(--accent);
+  padding: 0.5mm 2.5mm;
+  border-radius: 1mm;
+  margin-right: 2mm;
+  vertical-align: middle;
+  letter-spacing: 0.1em;
+}
+
+.note {
+  background: rgba(168, 132, 26, 0.08);
+  border-left: 2pt solid var(--saffron);
+  padding: 3mm 4mm;
+  margin: 3mm 0;
+  font-size: 10.5pt;
+  color: var(--ink-soft);
+  line-height: 1.55;
+  font-style: italic;
+}
+.note::before {
+  content: "📿 ";
+  margin-right: 1mm;
+}
+
+.quote {
+  text-align: center;
+  font-style: italic;
+  color: var(--ink-soft);
+  font-size: 10.5pt;
+  margin: 4mm 0;
+  padding: 0 8mm;
+  line-height: 1.65;
+}
+.quote::before, .quote::after { content: '"'; color: var(--rule); font-size: 14pt; }
+
+.attention {
+  background: var(--paper-deep);
+  border: 1pt dashed var(--rule);
+  padding: 3mm 5mm;
+  margin: 3mm 0;
+  text-align: center;
+  font-size: 10.5pt;
+  color: var(--ink);
+  line-height: 1.55;
+}
+.attention strong { color: var(--accent); }
+
+/* ===== Footnote/source ===== */
+.foot {
+  margin-top: 4mm;
+  font-size: 9pt;
+  color: var(--muted);
+  text-align: right;
+  font-style: italic;
+}
+
+/* ===== Footer page-number ===== */
+.page-footer {
+  position: running(footer);
+}
+@page {
+  @bottom-center {
+    content: counter(page);
+    font-family: 'Noto Sans Thai', sans-serif;
+    font-size: 9pt;
+    color: var(--muted);
+  }
+}
+
+/* small text utility */
+.small { font-size: 9.5pt; }
+.center { text-align: center; }
+.muted { color: var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- ===================== COVER ===================== -->
+<section class="cover">
+  <div class="cover-mark">🪷</div>
+  <div class="cover-mark-2">❀</div>
+  <div class="cover-line"></div>
+  <h1 class="cover-title">บทสวดมนต์<br>ก่อนนอน</h1>
+  <div class="cover-line"></div>
+  <p class="cover-subtitle">
+    สายหลวงพ่อฤาษีลิงดำ<br>
+    (พระราชพรหมยาน วีระ ถาวโร)<br>
+    วัดท่าซุง (วัดจันทาราม) จังหวัดอุทัยธานี
+  </p>
+  <p class="cover-attribution">
+    รวบรวมและเรียบเรียง<br>
+    เพื่อใช้สวดภาวนาก่อนนอนทุกคืน
+  </p>
+  <div class="cover-bottom">สาธุ สาธุ สาธุ</div>
+</section>
+
+<!-- ===================== TOC ===================== -->
+<section class="toc">
+  <h2>สารบัญ</h2>
+  <div class="toc-sub">CONTENTS</div>
+  <div class="toc-line"></div>
+  <ul class="toc-list">
+    <li class="toc-item"><a href="#sec1"><span class="toc-num">๐</span><span class="toc-title">คำนำ · เตรียมจิตก่อนสวด</span><span class="toc-dots"></span><span class="toc-page">3</span></a></li>
+    <li class="toc-item"><a href="#sec2"><span class="toc-num">๑</span><span class="toc-title">อาราธนาพระรัตนตรัย</span><span class="toc-dots"></span><span class="toc-page">4</span></a></li>
+    <li class="toc-item"><a href="#sec3"><span class="toc-num">๒</span><span class="toc-title">ไตรสรณคมน์ (๓ จบ)</span><span class="toc-dots"></span><span class="toc-page">5</span></a></li>
+    <li class="toc-item"><a href="#sec4"><span class="toc-num">๓</span><span class="toc-title">สมาทานศีล ๕</span><span class="toc-dots"></span><span class="toc-page">6</span></a></li>
+    <li class="toc-item"><a href="#sec5"><span class="toc-num">๔</span><span class="toc-title">คาถาเงินล้าน (หลวงพ่อฤาษีลิงดำ)</span><span class="toc-dots"></span><span class="toc-page">8</span></a></li>
+    <li class="toc-item"><a href="#sec6"><span class="toc-num">๕</span><span class="toc-title">สมาทานสมาธิ (ภาวนาก่อนนอน)</span><span class="toc-dots"></span><span class="toc-page">9</span></a></li>
+    <li class="toc-item"><a href="#sec7"><span class="toc-num">๖</span><span class="toc-title">แผ่เมตตา</span><span class="toc-dots"></span><span class="toc-page">10</span></a></li>
+    <li class="toc-item"><a href="#sec8"><span class="toc-num">๗</span><span class="toc-title">อุทิศส่วนบุญ (กรวดน้ำ)</span><span class="toc-dots"></span><span class="toc-page">11</span></a></li>
+    <li class="toc-item"><a href="#sec9"><span class="toc-num">๘</span><span class="toc-title">บทอธิษฐานส่งท้าย</span><span class="toc-dots"></span><span class="toc-page">12</span></a></li>
+    <li class="toc-item"><a href="#sec10"><span class="toc-num">๙</span><span class="toc-title">แบบย่อ ๕ นาที (กรณีรีบ)</span><span class="toc-dots"></span><span class="toc-page">13</span></a></li>
+  </ul>
+</section>
+
+<!-- ===================== SEC 1: Intro ===================== -->
+<section id="sec1">
+  <div class="section-head">
+    <div class="section-num">คำนำ</div>
+    <h2 class="section-title">เตรียมจิตก่อนสวด</h2>
+    <div class="section-sub">ก่อนเริ่มบทสวด ให้นึกถึงบุญที่ได้ทำมาทั้งวัน</div>
+    <div class="section-rule"></div>
+  </div>
+
+  <p>หลวงพ่อฤาษีลิงดำ (พระราชพรหมยาน วีระ ถาวโร) เจ้าอาวาสวัดท่าซุง (วัดจันทาราม) จังหวัดอุทัยธานี สอนลูกศิษย์ลูกหาไว้ว่า</p>
+
+  <div class="quote">
+    นึกไว้เวลาทุกคืนก่อนจะหลับ นึกว่าหนเราเคยถวายข้าว เคยสมาทานศีล เคยฟังเทศน์ เพียงเท่านี้ก็พอ นึกเพียงเท่านี้แล้วก็หลับ
+  </div>
+
+  <p>ให้ทบทวนบุญ ๓ อย่างที่ทำมาในวันนี้:</p>
+
+  <div class="chant-box">
+    <p>๑. เคยให้ทาน — ไม่ว่าจะเป็นทานในรูปแบบใดก็ตาม</p>
+    <p>๒. เคยรักษาศีล — ตั้งมั่นในศีล ๕ ตลอดทั้งวัน</p>
+    <p>๓. เคยฟังเทศน์ / ภาวนา — แม้เพียงเล็กน้อยก็นับเป็นบุญ</p>
+  </div>
+
+  <p>การ "นึกถึงบุญ" ก่อนนอนนี้เอง คือจุดเริ่มต้นของการสวดมนต์ที่งดงาม เพราะเมื่อจิตเต็มไปด้วยบุญแล้ว คำสวดที่ออกมาจึงจะเป็นไปอย่างมีศรัทธา และมีพลังในการบันดาลความสุขความเจริญให้แก่ชีวิต</p>
+
+  <div class="note">
+    หากเวลาน้อย หลวงพ่อท่านสอนให้ "๒ นาที ก่อนนอน" แค่: รวบรวมบุญกุศลทั้งวัน → อธิษฐานถวายเป็นพุทธบูชา ธรรมบูชา สังฆบูชา → ภาวนา "พุทโธ" จนหลับ
+  </div>
+</section>
+
+<!-- ===================== SEC 2: Triple Gem ===================== -->
+<section id="sec2">
+  <div class="section-head">
+    <div class="section-num">ขั้นที่ ๑</div>
+    <h2 class="section-title">อาราธนาพระรัตนตรัย</h2>
+    <div class="section-sub">ตั้งนะโม ๓ จบ แล้วบูชาพระรัตนตรัย</div>
+    <div class="section-rule"></div>
+  </div>
+
+  <div class="chant-box">
+    <p class="chant-pali">
+      <span class="chant-round">นะโม ๓ จบ</span>
+      นะโม ตัสสะ ภะคะวะโต อะระหะโต สัมมาสัมพุทธัสสะ<br>
+      นะโม ตัสสะ ภะคะวะโต อะระหะโต สัมมาสัมพุทธัสสะ<br>
+      นะโม ตัสสะ ภะคะวะโต อะระหะโต สัมมาสัมพุทธัสสะ
+    </p>
+
+    <p class="chant-pali">
+      <span class="chant-round">บูชาพระรัตนตรัย</span>
+      อะระหัง สัมมาสัมพุทโธ ภะคะวา — พุทธัง ภะคะวันตัง อะภิวาเทมิ <em>(กราบ)</em><br>
+      สวากขาโต ภะคะวะตา ธัมโม — ธัมมัง นะมัสสามิ <em>(กราบ)</em><br>
+      สุปะฏิปันโน ภะคะวะโต สาวะกะสังโฆ — สังฆัง นะมามิ <em>(กราบ)</em>
+    </p>
+
+    <p class="chant-translate">
+      แปล: ขอนอบน้อมพระผู้มีพระภาคเจ้า ผู้ไกลจากกิเลส ตรัสรู้ชอบได้โดยพระองค์เอง — ขอนมัสการพระพุทธเจ้า / พระธรรมที่พระผู้มีพระภาคเจ้าตรัสดีแล้ว — ขอนมัสการพระธรรม / พระสงฆ์สาวกของพระผู้มีพระภาคเจ้า ปฏิบัติดีแล้ว — ขอนอบน้อมพระสงฆ์
+    </p>
+  </div>
+
+  <div class="note">
+    การตั้ง "นะโม" ๓ จบ เป็นการแสดงความเคารพต่อพระรัตนตรัย และเป็นการเปิดใจให้พร้อมรับธรรมะ ก่อนเริ่มทุกบทสวด ชาวสายท่าซุงถือเป็นขั้นตอนที่ขาดไม่ได้
+  </div>
+</section>
+
+<!-- ===================== SEC 3: Triple Refuge ===================== -->
+<section id="sec3">
+  <div class="section-head">
+    <div class="section-num">ขั้นที่ ๒</div>
+    <h2 class="section-title">ไตรสรณคมน์</h2>
+    <div class="section-sub">สวด ๓ จบ ประกาศตนเป็นพุทธบริษัท</div>
+    <div class="section-rule"></div>
+  </div>
+
+  <div class="chant-box">
+    <p class="chant-pali">
+      <span class="chant-round">จบที่ ๑</span>
+      พุทธัง สะระณัง คัจฉามิ<br>
+      ธัมมัง สะระณัง คัจฉามิ<br>
+      สังฆัง สะระณัง คัจฉามิ
+    </p>
+
+    <p class="chant-pali">
+      <span class="chant-round">จบที่ ๒</span>
+      ทุติยัมปิ พุทธัง สะระณัง คัจฉามิ<br>
+      ทุติยัมปิ ธัมมัง สะระณัง คัจฉามิ<br>
+      ทุติยัมปิ สังฆัง สะระณัง คัจฉามิ
+    </p>
+
+    <p class="chant-pali">
+      <span class="chant-round">จบที่ ๓</span>
+      ตะติยัมปิ พุทธัง สะระณัง คัจฉามิ<br>
+      ตะติยัมปิ ธัมมัง สะระณัง คัจฉามิ<br>
+      ตะติยัมปิ สังฆัง สะระณัง คัจฉามิ
+    </p>
+
+    <p class="chant-translate">
+      แปล: ข้าพเจ้าขอถึงพระพุทธเจ้าเป็นที่พึ่ง / ขอถึงพระธรรมเป็นที่พึ่ง / ขอถึงพระสงฆ์เป็นที่พึ่ง / แม้ครั้งที่สอง... / แม้ครั้งที่สาม...
+    </p>
+  </div>
+
+  <div class="note">
+    ไตรสรณคมน์เป็นการ "ประกาศตน" ว่าเรายึดพระรัตนตรัยเป็นที่พึ่ง เป็นเสมือนการยืนยันศรัทธาก่อนเริ่มปฏิบัติธรรมทุกครั้ง เป็นจุดเชื่อมต่อระหว่างการบูชาพระรัตนตรัย และการเข้าสู่การรักษาศีล
+  </div>
+</section>
+
+<!-- ===================== SEC 4: 5 Precepts ===================== -->
+<section id="sec4">
+  <div class="section-head">
+    <div class="section-num">ขั้นที่ ๓</div>
+    <h2 class="section-title">สมาทานศีล ๕</h2>
+    <div class="section-sub">ตั้งจิตรักษาศีล ๕ ให้บริสุทธิ์</div>
+    <div class="section-rule"></div>
+  </div>
+
+  <h3 style="color: var(--accent-deep); font-size: 13pt; margin: 0 0 3mm 0; border-left: 3pt solid var(--rule); padding-left: 3mm;">๓.๑ อาราธนาศีล ๕ <span style="font-size: 9.5pt; color: var(--muted); font-weight: 400;">(สวด ๓ จบ เขียนครบทุกวรรค ไม่ย่อ)</span></h3>
+
+  <div class="chant-box">
+    <p class="chant-pali">
+      <span class="chant-round">จบที่ ๑</span>
+      อะหัง ภันเต วิสุง วิสุง รักขะนัตถายะ ติสะระเณนะ สะหะ ปัญจะ สีลานิ ยาจามิ
+    </p>
+
+    <p class="chant-pali">
+      <span class="chant-round">จบที่ ๒</span>
+      ทุติยัมปิ อะหัง ภันเต วิสุง วิสุง รักขะนัตถายะ ติสะระเณนะ สะหะ ปัญจะ สีลานิ ยาจามิ
+    </p>
+
+    <p class="chant-pali">
+      <span class="chant-round">จบที่ ๓</span>
+      ตะติยัมปิ อะหัง ภันเต วิสุง วิสุง รักขะนัตถายะ ติสะระเณนะ สะหะ ปัญจะ สีลานิ ยาจามิ
+    </p>
+
+    <p class="chant-translate">
+      แปล: ข้าแต่พระสงฆ์ผู้เจริญ ข้าพเจ้าขอศีล ๕ ประการ พร้อมทั้งตรีสรณคมน์ เพื่อประโยชน์แก่การรักษาเป็นข้อ ๆ ไป / แม้ครั้งที่สอง... / แม้ครั้งที่สาม...
+    </p>
+  </div>
+
+  <div class="attention" style="padding: 2.5mm 4mm; font-size: 10pt;">
+    <strong>หมายเหตุ:</strong> สวดคนเดียวที่บ้าน ใช้ "อะหัง" + "ยาจามิ" &nbsp;•&nbsp; สวดร่วมหมู่คณะ ใช้ "มะยัง" + "ยาจามะ"
+  </div>
+
+  <h3 style="color: var(--accent-deep); font-size: 13pt; margin: 8mm 0 3mm 0; border-left: 3pt solid var(--rule); padding-left: 3mm;">๓.๒ สมาทานศีล ๕</h3>
+
+  <div class="chant-box">
+    <p class="chant-pali">๑. ปาณาติปาตา เวระมณี สิกขาปะทัง สะมาทิยามิ</p>
+    <p class="chant-translate">ข้าพเจ้าสมาทาน สิกขาบท คือ เว้นจากการฆ่าสัตว์ ตัดชีวิตสัตว์ให้ตกล่วงไป</p>
+
+    <p class="chant-pali">๒. อะทินนาทานา เวระมณี สิกขาปะทัง สะมาทิยามิ</p>
+    <p class="chant-translate">ข้าพเจ้าสมาทาน สิกขาบท คือ เว้นจากการถือเอาของที่เจ้าของมิได้ให้ ด้วยตนเองและไม่ใช้ให้ผู้อื่นถือเอา</p>
+
+    <p class="chant-pali">๓. กาเมสุมิจฉาจารา เวระมณี สิกขาปะทัง สะมาทิยามิ</p>
+    <p class="chant-translate">ข้าพเจ้าสมาทาน สิกขาบท คือ เว้นจากการประพฤติผิดในกาม</p>
+
+    <p class="chant-pali">๔. มุสาวาทา เวระมณี สิกขาปะทัง สะมาทิยามิ</p>
+    <p class="chant-translate">ข้าพเจ้าสมาทาน สิกขาบท คือ เว้นจากการกล่าวเท็จ คำล่อลวง อำพรางผู้อื่น</p>
+
+    <p class="chant-pali">๕. สุราเมระยะมัชชะปะมาทัฏฐานา เวระมณี สิกขาปะทัง สะมาทิยามิ</p>
+    <p class="chant-translate">ข้าพเจ้าสมาทาน สิกขาบท คือ เว้นจากการดื่มสุรา เมรัย และของมึนเมา อันเป็นที่ตั้งแห่งความประมาท</p>
+  </div>
+</section>
+
+<!-- ===================== SEC 5: Million Money Mantra ===================== -->
+<section id="sec5">
+  <div class="section-head">
+    <div class="section-num">ขั้นที่ ๔</div>
+    <h2 class="section-title">คาถาเงินล้าน</h2>
+    <div class="section-sub">พระคาถาของหลวงพ่อฤาษีลิงดำ วัดท่าซุง</div>
+    <div class="section-rule"></div>
+  </div>
+
+  <p>คาถาเงินล้านนี้ เป็นคาถาที่หลวงพ่อฤาษีลิงดำ (พระราชพรหมยาน) ได้มาจากการภาวนากรรมฐาน และมอบให้แก่ลูกหลานพุทธบริษัท เพื่อให้สวดเป็นประจำ ช่วยเสริมการเงินการงานให้คล่องตัว</p>
+
+  <div class="chant-box">
+    <p class="chant-pali">
+      <span class="chant-round">นะโม ๓ จบ</span>
+      นะโม ตัสสะ ภะคะวะโต อะระหะโต สัมมาสัมพุทธัสสะ<br>
+      นะโม ตัสสะ ภะคะวะโต อะระหะโต สัมมาสัมพุทธัสสะ<br>
+      นะโม ตัสสะ ภะคะวะโต อะระหะโต สัมมาสัมพุทธัสสะ
+    </p>
+
+    <p class="chant-pali">
+      <span class="chant-round">สวด ๓ จบ</span>
+      สัมปะจิตฉามิ นาสังสิโม<br>
+      พรหมา จะ มหาเทวา สัพเพยักขา ปะรายันติ<br>
+      พรหมา จะ มหาเทวา อภิลาภา ภะวันตุ เม<br>
+      มหาปุญโญ มหาลาโภ ภะวันตุ เม<br>
+      มิเตภาหุหะติ<br>
+      พุทธะมะอะอุ นะโมพุทธายะ<br>
+      วิระทะโย วิระโคนายัง วิระหิงสา<br>
+      วิระทาสี วิระทาสา วิระอิตถิโย<br>
+      พุทธัสสะ มานีมามะ พุทธัสสะ สวาโหม<br>
+      สัมปะติจฉามิ<br>
+      เพ็ง ๆ พา ๆ หา ๆ ฤา ๆ
+    </p>
+  </div>
+
+  <div class="note">
+    <strong>วิธีใช้:</strong> ตั้งนะโม ๓ จบ แล้วสวดบทคาถา ๓ จบ (ก่อนนอน) — หากต้องการเพิ่มพลัง สวด ๙ จบ, ๓๐ จบ หรือ ๑๐๘ จบ โดยเฉพาะในช่วงที่การเงินตึงตัว
+  </div>
+
+  <div class="quote">
+    ผู้หมั่นภาวนาก่อนที่จะทำบุญให้ทานใด ๆ หรือสวดก่อนที่จะเข้านอนเสมอ ๆ มิได้ขาด ท่านว่าจักเป็นบุญบันดาลอันประเสริฐเลิศล้ำ ด้วยลาภผล เป็นเศรษฐี มิต้องยากจน
+  </div>
+</section>
+
+<!-- ===================== SEC 6: Samatha ===================== -->
+<section id="sec6">
+  <div class="section-head">
+    <div class="section-num">ขั้นที่ ๕</div>
+    <h2 class="section-title">สมาทานสมาธิ (ภาวนาก่อนนอน)</h2>
+    <div class="section-sub">หัวใจของสายวัดท่าซุง</div>
+    <div class="section-rule"></div>
+  </div>
+
+  <p>หลวงพ่อฤาษีลิงดำท่านสอนไว้ชัดเจนว่า</p>
+
+  <div class="quote">
+    อย่าทิ้งกรรมฐาน ขณะที่นอน ศีรษะถึงหมอนแล้วให้ใช้คำภาวนา หรือพิจารณาก็ได้ตามชอบใจ
+  </div>
+
+  <p>เลือกปฏิบัติอย่างใดอย่างหนึ่งต่อไปนี้ จนกว่าจะหลับ:</p>
+
+  <h3 style="color: var(--accent-deep); font-size: 13pt; margin: 5mm 0 2mm 0; border-left: 3pt solid var(--rule); padding-left: 3mm;">วิธีที่ ๑ — ภาวนา "พุทโธ" (พุทธานุสสติ)</h3>
+  <div class="chant-box">
+    <p class="chant-pali" style="text-align: center; font-size: 16pt; letter-spacing: 0.1em;">
+      หายใจเข้า นึก "พุท"<br>
+      หายใจออก นึก "โธ"
+    </p>
+    <p class="chant-translate">
+      การภาวนา "พุทโธ" เป็นพุทธานุสสติ มีอานุภาพมาก เป็นการนึกถึงพระพุทธเจ้า เหมาะสำหรับผู้เริ่มต้น
+    </p>
+  </div>
+
+  <h3 style="color: var(--accent-deep); font-size: 13pt; margin: 5mm 0 2mm 0; border-left: 3pt solid var(--rule); padding-left: 3mm;">วิธีที่ ๒ — อานาปานสติ (กำหนดลมหายใจ)</h3>
+  <div class="chant-box">
+    <p class="chant-pali" style="text-align: center; font-size: 16pt; letter-spacing: 0.1em;">
+      รู้ลมหายใจเข้า<br>
+      รู้ลมหายใจออก
+    </p>
+    <p class="chant-translate">
+      เพียงรู้สึกตัวว่าลมหายใจเข้า-ออก อย่าส่งจิตไปที่อื่น เมื่อจิตฟุ้งก็หันกลับมาจับลมใหม่
+    </p>
+  </div>
+
+  <h3 style="color: var(--accent-deep); font-size: 13pt; margin: 5mm 0 2mm 0; border-left: 3pt solid var(--rule); padding-left: 3mm;">วิธีที่ ๓ — วัตถุกรรมฐาน (กำหนดอารมณ์ ๗)</h3>
+  <div class="chant-box">
+    <p class="chant-pali" style="text-align: center; font-size: 14pt;">
+      พอง — หนอด — สลัด — ปล่อย — ว่าง — สว่าง — อุเบกขา
+    </p>
+    <p class="chant-translate">
+      เจริญอารมณ์กรรมฐานทั้ง ๗ เปลี่ยนไปตามลมหายใจ เพื่อให้จิตเข้าสู่ความสงบระงับ
+    </p>
+  </div>
+
+  <div class="attention">
+    <strong>หัวใจสำคัญ:</strong> ถ้าภาวนาจนหลับ ถือว่าจิตสงบถึงฌาน ทรงฌานอยู่ตลอดเวลาที่หลับ ๖–๘ ชั่วโมง ถ้าตายเวลาหลับ จิตจะมีผลไปตามฌานทันที
+  </div>
+</section>
+
+<!-- ===================== SEC 7: Metta ===================== -->
+<section id="sec7">
+  <div class="section-head">
+    <div class="section-num">ขั้นที่ ๖</div>
+    <h2 class="section-title">แผ่เมตตา</h2>
+    <div class="section-sub">ส่งความรักความปรารถนาดีสู่ตนเองและสรรพสัตว์</div>
+    <div class="section-rule"></div>
+  </div>
+
+  <h3 style="color: var(--accent-deep); font-size: 13pt; margin: 0 0 2mm 0; border-left: 3pt solid var(--rule); padding-left: 3mm;">๖.๑ แผ่เมตตาให้ตนเอง</h3>
+
+  <div class="chant-box">
+    <p class="chant-pali">
+      อะหัง สุขิโต โหมิ<br>
+      นิททุกโข โหมิ<br>
+      อะเวโร โหมิ<br>
+      อัพยาปัชโฌ โหมิ<br>
+      อะนีโฆ โหมิ<br>
+      สุขี อัตตานัง ปะริหะรามิ
+    </p>
+    <p class="chant-translate">
+      แปล: ขอข้าพเจ้าจงมีความสุข / ปราศจากความทุกข์ / ปราศจากเวร / ปราศจากอุปสรรคอันตราย / ปราศจากความคับแค้น / จงมีความสุขกายสุขใจ รักษาตนให้พ้นจากทุกข์ภัยทั้งปวงเถิด
+    </p>
+  </div>
+
+  <h3 style="color: var(--accent-deep); font-size: 13pt; margin: 5mm 0 2mm 0; border-left: 3pt solid var(--rule); padding-left: 3mm;">๖.๒ แผ่เมตตาให้สรรพสัตว์</h3>
+
+  <div class="chant-box">
+    <p class="chant-pali">
+      สัพเพ สัตตา สุขิตา โหนตุ<br>
+      นิททุกขา อะเวรา อัพยาปัชฌา อะนีฆา<br>
+      สุขี อัตตานัง ปะริหะรันตุ
+    </p>
+    <p class="chant-translate">
+      แปล: ขอสัตว์ทั้งหลายทั้งปวง จงเป็นสุขเถิด / ปราศจากทุกข์ ปราศจากเวร ปราศจากอุปสรรค ปราศจากความคับแค้น / จงมีความสุขกายสุขใจ รักษาตนให้พ้นจากทุกข์ภัยทั้งปวงเถิด
+    </p>
+  </div>
+
+  <div class="note">
+    แผ่เมตตาให้กว้างออกไปถึง บิดามารดา ครูอาจารย์ ญาติมิตร คนรัก คนที่เป็นกลาง คนที่ไม่พอใจกัน และเทวดาทั้งหลาย
+  </div>
+</section>
+
+<!-- ===================== SEC 8: Dedication ===================== -->
+<section id="sec8">
+  <div class="section-head">
+    <div class="section-num">ขั้นที่ ๗</div>
+    <h2 class="section-title">อุทิศส่วนบุญ (กรวดน้ำ)</h2>
+    <div class="section-sub">คำอุทิศส่วนกุศล ฉบับทางการวัดท่าซุง</div>
+    <div class="section-rule"></div>
+  </div>
+
+  <div class="chant-box">
+    <p class="chant-pali">
+      <span class="chant-round">เปิด</span>
+      อิทัง ปุญญะผะลัง ผลบุญใดที่ข้าพเจ้าทั้งหลายได้บำเพ็ญแล้ว ณ โอกาสนี้ ข้าพเจ้าทั้งหลายขออุทิศส่วนกุศลนี้
+    </p>
+
+    <p class="chant-pali">
+      <span class="chant-round">เจ้ากรรมนายเวร</span>
+      ให้แก่เจ้ากรรมนายเวรทั้งหลาย ที่เคยล่วงเกินมาแล้ว แต่ชาติก่อนก็ดี ชาตินี้ก็ดี ขอเจ้ากรรมนายเวรทั้งหลาย จงโมทนาส่วนกุศลนี้ ขอจงอโหสิกรรม ให้แก่ข้าพเจ้า ตั้งแต่วันนี้ ตราบเท่าเข้าสู่พระนิพพาน
+    </p>
+
+    <p class="chant-pali">
+      <span class="chant-round">เทพเจ้า + พระยายมราช</span>
+      และข้าพเจ้าทั้งหลายขออุทิศส่วนกุศลนี้ ให้แก่เทพเจ้าทั้งหลายที่ปกปักรักษาข้าพเจ้า และเทพเจ้าทั้งหลายทั่วสากลพิภพ และพระยายมราช ขอเทพเจ้าทั้งหลาย และพระยายมราช จงโมทนาส่วนกุศลนี้ ขอจงเป็นสักขีพยาน ในการบำเพ็ญกุศลของข้าพเจ้า ในครั้งนี้ด้วยเถิด
+    </p>
+
+    <p class="chant-pali">
+      <span class="chant-round">ผู้ล่วงลับ</span>
+      และขออุทิศส่วนกุศลนี้ ให้แก่ท่านทั้งหลายที่ล่วงลับไปแล้ว ที่เสวยความสุขอยู่ก็ดี เสวยความทุกข์อยู่ก็ดี เป็นญาติก็ดี มิใช่ญาติก็ดี ขอท่านทั้งหลาย จงโมทนาส่วนกุศลนี้ พึงได้รับประโยชน์ ความสุข เช่นเดียวกับข้าพเจ้าจะพึงได้รับ ณ กาลบัดเดี๋ยวนี้เถิด
+    </p>
+
+    <p class="chant-pali">
+      <span class="chant-round">จบ</span>
+      ผลบุญใดที่ข้าพเจ้าทั้งหลาย ได้บำเพ็ญแล้ว ณ โอกาสนี้ ขอผลบุญนี้จงเป็นปัจจัย ให้ข้าพเจ้าทั้งหลาย ได้เข้าถึงซึ่งพระนิพพาน ในชาติปัจจุบันนี้เถิด
+    </p>
+  </div>
+
+  <div class="note">
+    <strong>เพิ่มเติม (ไม่บังคับ):</strong> จะเพิ่มท้ายอีกสักนิดว่า "หากยังไม่ถึงพระนิพพานเพียงใด ขอคำว่าขัดข้อง จงอย่าบังเกิดแก่ข้าพเจ้า ตั้งแต่บัดนี้เป็นต้นไปเทอญฯ"
+  </div>
+
+  <div class="foot">— ที่มา: คำอุทิศส่วนกุศล ฉบับ webmaster วัดจันทาราม (ท่าซุง) —</div>
+</section>
+
+<!-- ===================== SEC 9: Closing Aspiration ===================== -->
+<section id="sec9">
+  <div class="section-head">
+    <div class="section-num">ขั้นที่ ๘</div>
+    <h2 class="section-title">บทอธิษฐานส่งท้าย</h2>
+    <div class="section-sub">อธิษฐานจิตก่อนหลับ</div>
+    <div class="section-rule"></div>
+  </div>
+
+  <p>เมื่อภาวนาจนใกล้จะหลับ ให้รวบรวมบุญกุศลทั้งปวงที่ทำมาตลอดทั้งวัน แล้วอธิษฐานว่า:</p>
+
+  <div class="chant-box" style="background: linear-gradient(180deg, #f3e0d0 0%, #fbf6ec 100%); border-left: 3pt solid var(--accent);">
+    <p class="chant-pali" style="font-size: 14pt; line-height: 2.1;">
+      ข้าพเจ้าขอถวายบุญนี้<br>
+      เป็น <em>พุทธบูชา ธรรมบูชา สังฆบูชา</em><br><br>
+      หากคืนนี้ข้าพเจ้าหลับไปแล้ว<br>
+      ไม่ได้ตื่นขึ้นมาอีก<br>
+      <em>ขอให้จิตสุดท้ายนี้</em><br>
+      <em>พุ่งตรงไปสู่พระนิพพาน</em>
+    </p>
+  </div>
+
+  <p>แล้วภาวนา "พุทโธ" หรือ "นิพพานัง" ต่อไปเรื่อย ๆ จนกว่าจะหลับ</p>
+
+  <div class="quote">
+    จิตที่ภาวนาจนหลับ ถือว่าทรงฌานอยู่ตลอด ๖–๘ ชั่วโมง คนข้าง ๆ ไม่รู้ตัว ถ้าตายเวลาหลับ จิตจะมีผลไปตามฌานทันที
+  </div>
+
+  <div class="foot">— หลวงพ่อฤาษีลิงดำ (พระราชพรหมยาน) —</div>
+</section>
+
+<!-- ===================== SEC 10: Quick Version ===================== -->
+<section id="sec10">
+  <div class="section-head">
+    <div class="section-num">ภาคผนวก</div>
+    <h2 class="section-title">แบบย่อ ๕ นาที</h2>
+    <div class="section-sub">สำหรับวันที่เวลาน้อย หรือเพิ่งเริ่มปฏิบัติ</div>
+    <div class="section-rule"></div>
+  </div>
+
+  <p>หากวันใดเวลาน้อย หรือเพิ่งเริ่มปฏิบัติ สามารถใช้แบบย่อ ๕ นาที ได้ดังนี้:</p>
+
+  <div class="chant-box">
+    <p><strong>๑.</strong> ตั้งนะโม ๓ จบ</p>
+    <p><strong>๒.</strong> สมาทานศีล ๕ (เฉพาะศีล)</p>
+    <p><strong>๓.</strong> คาถาเงินล้าน ๓ จบ</p>
+    <p><strong>๔.</strong> แผ่เมตตา ๑ รอบ</p>
+    <p><strong>๕.</strong> ภาวนา "พุทโธ" จนหลับ</p>
+  </div>
+
+  <div class="attention">
+    <strong>สูตร "๒ นาที" ของหลวงพ่อ:</strong><br>
+    ๑) รวบรวมบุญกุศลทั้งวัน (ตักบาตร ช่วยเหลือผู้อื่น สมาทานศีล ฯลฯ)<br>
+    ๒) อธิษฐานถวายเป็นพุทธบูชา ธรรมบูชา สังฆบูชา<br>
+    ๓) ภาวนา "พุทโธ" หรือ "นิพพานัง" จนหลับ
+  </div>
+
+  <div style="text-align: center; margin-top: 12mm; padding-top: 8mm; border-top: 0.5pt solid var(--rule-soft);">
+    <div style="font-size: 14pt; color: var(--accent); margin-bottom: 4mm;">🪷 ❀ 🪷</div>
+    <div style="font-size: 11pt; color: var(--ink-soft); font-style: italic;">
+      ขออนุโมทนาบุญกับผู้ที่ตั้งใจสวดมนต์ทุกท่าน<br>
+      <span style="font-size: 9pt; color: var(--muted);">สาธุ สาธุ สาธุ</span>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
